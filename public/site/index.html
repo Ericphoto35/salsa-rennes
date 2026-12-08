@@ -930,7 +930,7 @@
         <p style="color: rgba(255,255,255,0.86);">
           Recevez les dates des prochaines soirées Salsa à Rennes, les stages et l'ouverture des inscriptions 2026-2027 !
         </p>
-        <form class="newsletter-form" id="newsletterForm">
+        <form class="newsletter-form" id="newsletterForm" method="post" aria-describedby="newsletterPrivacy">
           <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
           <input
             type="email"
@@ -944,6 +944,12 @@
           />
           <button type="submit" class="btn btn--gold">S'abonner</button>
         </form>
+        <p id="newsletterPrivacy">
+          Qué Rico MAMBO utilise ton adresse e-mail pour t’envoyer les dates des soirées, stages et inscriptions.
+          L’adresse est obligatoire pour recevoir ces alertes. Tu peux te désinscrire en écrivant à
+          <a href="mailto:eric@quericomambo.fr">eric@quericomambo.fr</a>.
+          <a href="/politique-de-confidentialite">Politique de confidentialité</a>.
+        </p>
         <p id="newsletterFeedback" role="status" style="margin-top: 12px; font-size: 0.9rem; color: var(--gold-light); display: none;"></p>
       </div>
     </div>
@@ -1060,7 +1066,7 @@
         Complétez votre demande ci-dessous : Éric &amp; Clémentine vous recontactent très vite pour valider votre place !
       </p>
 
-      <form id="registrationForm">
+      <form id="registrationForm" method="post" aria-describedby="registrationPrivacy">
         <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
         <div class="form-grid">
           <div class="form-group">
@@ -1102,6 +1108,11 @@
           </div>
         </div>
 
+        <p id="registrationPrivacy">
+          Qué Rico MAMBO utilise ces informations pour traiter ta demande de cours. Le nom, le téléphone
+          et l’e-mail sont obligatoires. L’inscription et le paiement se font sur HelloAsso.
+          <a href="/politique-de-confidentialite">Politique de confidentialité</a>.
+        </p>
         <div style="margin-top: 22px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
           <button type="submit" class="btn btn--gold" style="flex: 1;">
             Envoyer ma demande d'inscription →
@@ -1118,9 +1129,14 @@
   <div class="modal-backdrop" id="videoModal" aria-hidden="true" inert>
     <div class="modal-card modal-card--video" role="dialog" aria-modal="true" aria-label="Vidéo Qué Rico MAMBO">
       <button type="button" class="modal-close" data-close-modal aria-label="Fermer la vidéo">✕</button>
-      <div class="video-aspect" id="videoContainer">
-        <!-- Injected dynamically on open so audio stops on close -->
+      <div id="videoConsent" style="padding: 48px 24px 24px;">
+        <p>En chargeant cette vidéo, tu autorises la connexion à YouTube (Google).
+          YouTube peut recevoir ton adresse IP et utiliser des traceurs.
+          <a href="/politique-de-confidentialite">Politique de confidentialité</a>.
+        </p>
+        <button type="button" class="btn btn--gold" id="loadVideo">Autoriser YouTube et lire la vidéo</button>
       </div>
+      <div class="video-aspect" id="videoContainer" hidden></div>
     </div>
   </div>
 
