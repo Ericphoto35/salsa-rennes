@@ -309,6 +309,8 @@ const boot = () => {
      9. MODALS: INSCRIPTION, YOUTUBE VIDEO, LEVEL QUIZ & PLANNING LIGHTBOX
      -------------------------------------------------------------------------- */
   const videoContainer = document.getElementById('videoContainer');
+  const videoConsent = document.getElementById('videoConsent');
+  const loadVideoButton = document.getElementById('loadVideo');
   const regCourseSelect = document.getElementById('regCourse');
   let lastFocus = null;
 
@@ -342,16 +344,6 @@ const boot = () => {
     setMenu(false);
     selectCourse(coursePreselect);
 
-    if (modalId === 'videoModal' && videoContainer) {
-      videoContainer.replaceChildren();
-      const frame = document.createElement('iframe');
-      frame.src = 'https://www.youtube-nocookie.com/embed/MsAAtc09k4E?autoplay=1&rel=0&playsinline=1';
-      frame.title = 'Qué Rico MAMBO — Salsa Rennes';
-      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      frame.allowFullscreen = true;
-      videoContainer.appendChild(frame);
-    }
-
     lastFocus = document.activeElement;
     modal.inert = false;
     modal.classList.add('is-open');
@@ -362,13 +354,30 @@ const boot = () => {
     (closeBtn || dialog).focus();
   };
 
+  loadVideoButton?.addEventListener('click', () => {
+    if (!videoContainer || !videoConsent) return;
+    const frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/MsAAtc09k4E?autoplay=1&rel=0&playsinline=1';
+    frame.title = 'Qué Rico MAMBO — Salsa Rennes';
+    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    frame.allowFullscreen = true;
+    videoContainer.appendChild(frame);
+    videoContainer.hidden = false;
+    videoConsent.hidden = true;
+    frame.focus();
+  });
+
   const closeAllModals = () => {
     document.querySelectorAll('.modal-backdrop.is-open').forEach((modal) => {
       modal.classList.remove('is-open');
       modal.setAttribute('aria-hidden', 'true');
       modal.inert = true;
     });
-    if (videoContainer) videoContainer.replaceChildren();
+    if (videoContainer) {
+      videoContainer.replaceChildren();
+      videoContainer.hidden = true;
+    }
+    if (videoConsent) videoConsent.hidden = false;
     document.body.style.overflow = '';
     if (lastFocus && typeof lastFocus.focus === 'function') {
       lastFocus.focus();
